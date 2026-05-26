@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Aprende Balonmano!</title>
+
+  <!-- PWA -->
+  <meta name="theme-color" content="#FF6B35">
+
+  <link rel="manifest" href='data:application/manifest+json,{
+    "name":"¡Aprende Balonmano!",
+    "short_name":"Balonmano",
+    "start_url":"./",
+    "display":"standalone",
+    "background_color":"#FFF9F0",
+    "theme_color":"#FF6B35",
+    "icons":[]
+  }'>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --orange:#FF6B35;
+      --yellow:#FFD60A;
+      --blue:#1B74E4;
+      --green:#2ECC71;
+      --red:#E74C3C;
+      --bg:#FFF9F0;
+      --text:#222;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    *{
+      box-sizing:border-box;
+    }
+
+    body{
+      margin:0;
+      font-family:'Nunito',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    h1,h2,h3{
+      font-family:'Baloo 2',sans-serif;
+      font-weight:700;
+    }
+
+    section{
+      padding:60px 20px;
+    }
+
+    .container-custom{
+      max-width:1100px;
+      margin:auto;
+    }
+
+    /* HERO */
+
+    .hero{
+      text-align:center;
+      padding-top:50px;
+    }
+
+    .mascota{
+      font-size:90px;
+      animation:bounce 2s infinite;
+      display:inline-block;
+    }
+
+    .title{
+      font-size:clamp(2.3rem,5vw,4.5rem);
+      color:var(--orange);
+      margin-top:10px;
+    }
+
+    .subtitle{
+      font-size:1.2rem;
+      max-width:700px;
+      margin:auto;
+    }
+
+    .badge-custom{
+      background:var(--yellow);
+      color:#000;
+      padding:10px 18px;
+      border-radius:30px;
+      display:inline-block;
+      margin-top:18px;
+      font-weight:700;
+      font-size:1rem;
+    }
+
+    /* BURBUJA */
+
+    .bubble{
+      background:white;
+      border-radius:30px;
+      padding:25px;
+      display:flex;
+      align-items:center;
+      gap:20px;
+      box-shadow:0 10px 25px rgba(0,0,0,.08);
+    }
+
+    .bubble-mascot{
+      font-size:70px;
+      animation:wiggle 3s infinite;
+    }
+
+    .bubble p{
+      margin:0;
+      font-size:1.2rem;
+    }
+
+    /* CARD */
+
+    .card-custom{
+      background:white;
+      border-radius:28px;
+      padding:30px;
+      box-shadow:0 8px 20px rgba(0,0,0,.08);
+      transition:all .3s ease;
+      height:100%;
+    }
+
+    .card-custom:hover{
+      transform:translateY(-6px) scale(1.02);
+      box-shadow:0 16px 30px rgba(0,0,0,.15);
+    }
+
+    .central-goal{
+      text-align:center;
+      background:var(--orange);
+      color:white;
+    }
+
+    .goal-word{
+      font-size:5rem;
+      margin:0;
+      line-height:1;
+    }
+
+    /* DATOS */
+
+    .data-icon{
+      font-size:3rem;
+      margin-bottom:15px;
+    }
+
+    .data-title{
+      color:var(--blue);
+      font-size:1.5rem;
+    }
+
+    /* PASOS */
+
+    .step{
+      display:flex;
+      align-items:flex-start;
+      gap:20px;
+      background:white;
+      padding:25px;
+      border-radius:22px;
+      margin-bottom:20px;
+      transition:all .3s ease;
+      box-shadow:0 6px 18px rgba(0,0,0,.06);
+    }
+
+    .step:hover{
+      transform:translateX(8px);
+    }
+
+    .step-number{
+      min-width:65px;
+      min-height:65px;
+      border-radius:50%;
+      background:var(--blue);
+      color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.8rem;
+      font-weight:700;
+    }
+
+    /* CAMPO */
+
+    .field-container{
+      background:white;
+      border-radius:28px;
+      padding:25px;
+      box-shadow:0 10px 20px rgba(0,0,0,.08);
+    }
+
+    svg{
+      width:100%;
+      height:auto;
+    }
+
+    /* PORTERO */
+
+    .goalkeeper{
+      background:var(--green);
+      color:white;
+      text-align:center;
+    }
+
+    .goalkeeper h2{
+      font-size:2.4rem;
+    }
+
+    /* QUIZ */
+
+    .quiz-card{
+      background:white;
+      border-radius:28px;
+      padding:30px;
+      box-shadow:0 10px 20px rgba(0,0,0,.08);
+    }
+
+    .quiz-question{
+      font-size:1.5rem;
+      margin-bottom:25px;
+      color:var(--blue);
+      font-weight:700;
+    }
+
+    .quiz-options{
+      display:grid;
+      gap:15px;
+    }
+
+    .quiz-btn{
+      border:none;
+      padding:16px;
+      border-radius:18px;
+      background:var(--yellow);
+      font-size:1rem;
+      font-weight:700;
+      cursor:pointer;
+      transition:.2s ease;
+      min-height:44px;
+    }
+
+    .quiz-btn:hover{
+      transform:scale(1.02);
+    }
+
+    .quiz-btn.correct{
+      background:white;
+      border:3px solid var(--green);
+      color:var(--green);
+    }
+
+    .quiz-btn.wrong{
+      background:var(--red);
+      color:white;
+    }
+
+    .quiz-result{
+      margin-top:20px;
+      font-size:1.2rem;
+      font-weight:700;
+      min-height:40px;
+    }
+
+    /* INSTALL */
+
+    .install-banner{
+      position:fixed;
+      bottom:20px;
+      left:20px;
+      right:20px;
+      background:var(--blue);
+      color:white;
+      padding:18px;
+      border-radius:20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+      transform:translateY(100px);
+      transition:transform .4s ease;
+      z-index:999;
+    }
+
+    .install-banner.show{
+      transform:translateY(0);
+    }
+
+    .install-btn{
+      border:none;
+      background:white;
+      color:var(--blue);
+      border-radius:14px;
+      padding:12px 20px;
+      font-weight:700;
+      min-height:44px;
+      min-width:44px;
+    }
+
+    footer{
+      background:#fff;
+      text-align:center;
+      padding:40px 20px;
+      margin-top:40px;
+      border-top:5px solid var(--orange);
+    }
+
+    footer p{
+      margin:8px 0;
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes bounce{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-12px);
+      }
+    }
+
+    @keyframes wiggle{
+      0%,100%{
+        transform:rotate(0deg);
+      }
+      25%{
+        transform:rotate(-6deg);
+      }
+      75%{
+        transform:rotate(6deg);
+      }
+    }
+
+    /* REDUCED MOTION */
+
+    @media (prefers-reduced-motion: reduce){
+      *{
+        animation:none !important;
+        transition:none !important;
+        scroll-behavior:auto !important;
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      .bubble{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .goal-word{
+        font-size:3.5rem;
+      }
+
+      .install-banner{
+        flex-direction:column;
+        text-align:center;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="container-custom">
+
+    <div class="mascota" aria-hidden="true">
+      🦁
+    </div>
+
+    <h1 class="title">
+      ¡Aprende Balonmano!
+    </h1>
+
+    <p class="subtitle">
+      Descubre cómo jugar, anotar goles y divertirte con este emocionante deporte.
+    </p>
+
+    <div class="badge-custom">
+      ⚽ Infografía interactiva para niños
+    </div>
+
+  </div>
+</header>
+
+<main>
+
+  <!-- BURBUJA -->
+
+  <section aria-labelledby="guia">
+    <div class="container-custom">
+
+      <div class="bubble">
+
+        <div class="bubble-mascot" aria-hidden="true">
+          🦁
+        </div>
+
+        <div>
+          <h2 id="guia">¡Hola, jugador!</h2>
+
+          <p>
+            ¿Sabías que en el balonmano debes correr, pasar y lanzar para marcar goles? ¡Vamos a aprender juntos!
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- IDEA CENTRAL -->
+
+  <section aria-labelledby="idea-central">
+    <div class="container-custom">
+
+      <div class="card-custom central-goal">
+
+        <h2 id="idea-central">
+          La gran idea del balonmano
+        </h2>
+
+        <p class="goal-word">
+          ¡GOL!
+        </p>
+
+        <p>
+          El objetivo es marcar más goles que el otro equipo.
+        </p>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DATOS CLAVE -->
+
+  <section aria-labelledby="datos">
+    <div class="container-custom">
+
+      <h2 id="datos" class="text-center mb-5">
+        Datos importantes
+      </h2>
+
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-3">
+          <article class="card-custom">
+            <div class="data-icon">👥</div>
+            <h3 class="data-title">7 jugadores</h3>
+            <p>
+              Cada equipo juega con 7 jugadores en el campo.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <article class="card-custom">
+            <div class="data-icon">👣</div>
+            <h3 class="data-title">3 pasos</h3>
+            <p>
+              Puedes dar máximo 3 pasos sin botar el balón.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <article class="card-custom">
+            <div class="data-icon">⏱️</div>
+            <h3 class="data-title">30 minutos</h3>
+            <p>
+              El partido tiene dos tiempos de 30 minutos.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <article class="card-custom">
+            <div class="data-icon">🥅</div>
+            <h3 class="data-title">Zona de 6 m</h3>
+            <p>
+              Solo el portero puede estar dentro del área.
+            </p>
+          </article>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PASOS -->
+
+  <section aria-labelledby="pasos">
+    <div class="container-custom">
+
+      <h2 id="pasos" class="text-center mb-5">
+        ¿Cómo anotar un gol?
+      </h2>
+
+      <div class="step">
+        <div class="step-number">1</div>
+
+        <div>
+          <h3>Pasa el balón</h3>
+          <p>
+            Trabaja en equipo y busca a un compañero libre.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+
+        <div>
+          <h3>Corre y salta</h3>
+          <p>
+            Acércate a la portería y salta para lanzar mejor.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+
+        <div>
+          <h3>¡Lanza al arco!</h3>
+          <p>
+            Intenta vencer al portero y marcar un gol.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CAMPO -->
+
+  <section aria-labelledby="campo">
+    <div class="container-custom">
+
+      <h2 id="campo" class="text-center mb-5">
+        El campo de balonmano
+      </h2>
+
+      <div class="field-container">
+
+        <svg viewBox="0 0 900 450" role="img" aria-label="Campo de balonmano con jugadores y áreas">
+
+          <!-- CAMPO -->
+          <rect x="20" y="20" width="860" height="410" fill="#2ECC71" stroke="white" stroke-width="6"/>
+
+          <!-- MITAD -->
+          <line x1="450" y1="20" x2="450" y2="430" stroke="white" stroke-width="5"/>
+
+          <!-- AREAS -->
+          <path d="M120 130 Q200 225 120 320" fill="none" stroke="white" stroke-width="5"/>
+          <path d="M780 130 Q700 225 780 320" fill="none" stroke="white" stroke-width="5"/>
+
+          <!-- PORTERIAS -->
+          <rect x="20" y="170" width="25" height="110" fill="white"/>
+          <rect x="855" y="170" width="25" height="110" fill="white"/>
+
+          <!-- JUGADORES -->
+          <circle cx="280" cy="120" r="18" fill="#1B74E4"/>
+          <circle cx="330" cy="300" r="18" fill="#1B74E4"/>
+          <circle cx="380" cy="180" r="18" fill="#1B74E4"/>
+
+          <circle cx="620" cy="150" r="18" fill="#E74C3C"/>
+          <circle cx="670" cy="290" r="18" fill="#E74C3C"/>
+          <circle cx="580" cy="330" r="18" fill="#E74C3C"/>
+
+          <!-- BALON -->
+          <circle cx="450" cy="225" r="14" fill="#FFD60A"/>
+
+          <!-- TEXTOS -->
+          <text x="410" y="35" fill="white" font-size="24" font-family="Nunito">
+            Medio campo
+          </text>
+
+          <text x="85" y="105" fill="white" font-size="20" font-family="Nunito">
+            Área 6 m
+          </text>
+
+          <text x="680" y="105" fill="white" font-size="20" font-family="Nunito">
+            Área 6 m
+          </text>
+
+        </svg>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PORTERO -->
+
+  <section aria-labelledby="portero">
+    <div class="container-custom">
+
+      <div class="card-custom goalkeeper">
+
+        <div style="font-size:70px;" aria-hidden="true">
+          🧤
+        </div>
+
+        <h2 id="portero">
+          El portero
+        </h2>
+
+        <p>
+          El portero protege la portería y usa reflejos rápidos para detener lanzamientos.
+        </p>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+
+  <section aria-labelledby="quiz">
+    <div class="container-custom">
+
+      <h2 id="quiz" class="text-center mb-5">
+        ¡Pon a prueba lo aprendido!
+      </h2>
+
+      <div class="quiz-card">
+
+        <div class="quiz-question" id="question">
+          Cargando pregunta...
+        </div>
+
+        <div class="quiz-options" id="options">
+        </div>
+
+        <div
+          class="quiz-result"
+          id="result"
+          aria-live="polite">
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- INSTALL BANNER -->
+
+<div class="install-banner" id="installBanner">
+
+  <div>
+    📲 ¡Instala esta app y aprende balonmano sin internet!
+  </div>
+
+  <button class="install-btn" id="installBtn" aria-label="Instalar aplicación">
+    Instalar
+  </button>
+
+</div>
+
+<footer>
+
+  <!-- ✏️ REEMPLAZA: escribe tu nombre y apellido aquí -->
+  <p>
+    Creado por:
+    <strong>Diego Francisco Loja Pinedo</strong>
+  </p>
+
+  <p>
+    Curso de Diseño de Infografías Digitales · 2026
+  </p>
+
+  <p>
+    🏆 ¡Sigue practicando y conviértete en una estrella del balonmano!
+  </p>
+
+</footer>
+
+<script>
+
+  /* =========================
+     QUIZ
+  ========================== */
+
+  const questions = [
+
+    {
+      question:"¿Cuál es el objetivo del balonmano?",
+      options:[
+        "Marcar goles",
+        "Correr sin balón",
+        "Hacer saltos",
+        "Parar el tiempo"
+      ],
+      answer:0
+    },
+
+    {
+      question:"¿Cuántos jugadores tiene un equipo?",
+      options:[
+        "5",
+        "11",
+        "7",
+        "9"
+      ],
+      answer:2
+    },
+
+    {
+      question:"¿Cuántos pasos puedes dar sin botar?",
+      options:[
+        "1",
+        "3",
+        "10",
+        "6"
+      ],
+      answer:1
+    },
+
+    {
+      question:"¿Quién protege la portería?",
+      options:[
+        "El árbitro",
+        "El entrenador",
+        "El capitán",
+        "El portero"
+      ],
+      answer:3
+    }
+
+  ];
+
+  let currentQuestion = 0;
+
+  const questionEl = document.getElementById("question");
+  const optionsEl = document.getElementById("options");
+  const resultEl = document.getElementById("result");
+
+  function loadQuestion(){
+
+    const q = questions[currentQuestion];
+
+    questionEl.textContent = q.question;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+
+    q.options.forEach((option,index)=>{
+
+      const btn = document.createElement("button");
+
+      btn.className = "quiz-btn";
+      btn.textContent = option;
+
+      btn.setAttribute("aria-label", option);
+
+      btn.addEventListener("click",()=>{
+
+        const allButtons = document.querySelectorAll(".quiz-btn");
+
+        allButtons.forEach(b => b.disabled = true);
+
+        if(index === q.answer){
+
+          btn.classList.add("correct");
+          resultEl.textContent = "🎉 ¡Correcto!";
+
+        }else{
+
+          btn.classList.add("wrong");
+
+          allButtons[q.answer].classList.add("correct");
+
+          resultEl.textContent = "❌ ¡Intenta otra vez!";
+        }
+
+        setTimeout(()=>{
+
+          currentQuestion =
+            (currentQuestion + 1) % questions.length;
+
+          loadQuestion();
+
+        },2200);
+
+      });
+
+      optionsEl.appendChild(btn);
+
+    });
+
+  }
+
+  loadQuestion();
+
+  /* =========================
+     PWA INSTALL
+  ========================== */
+
+  let deferredPrompt;
+
+  const installBanner =
+    document.getElementById("installBanner");
+
+  const installBtn =
+    document.getElementById("installBtn");
+
+  window.addEventListener("beforeinstallprompt",(e)=>{
+
+    e.preventDefault();
+
+    deferredPrompt = e;
+
+    installBanner.classList.add("show");
+
+  });
+
+  installBtn.addEventListener("click", async ()=>{
+
+    if(!deferredPrompt) return;
+
+    deferredPrompt.prompt();
+
+    await deferredPrompt.userChoice;
+
+    deferredPrompt = null;
+
+    installBanner.classList.remove("show");
+
+  });
+
+  /* =========================
+     SERVICE WORKER INLINE
+  ========================== */
+
+  if("serviceWorker" in navigator){
+
+    const swCode = `
+
+      const CACHE_NAME = 'balonmano-pwa-v1';
+
+      self.addEventListener('install',event=>{
+
+        event.waitUntil(
+
+          caches.open(CACHE_NAME).then(cache=>{
+
+            return cache.addAll(['./']);
+
+          })
+
+        );
+
+      });
+
+      self.addEventListener('fetch',event=>{
+
+        event.respondWith(
+
+          caches.match(event.request).then(response=>{
+
+            return response || fetch(event.request);
+
+          })
+
+        );
+
+      });
+
+    `;
+
+    const blob =
+      new Blob([swCode], {type:'text/javascript'});
+
+    const swURL =
+      URL.createObjectURL(blob);
+
+    navigator.serviceWorker.register(swURL);
+
+  }
+
+</script>
+
+</body>
+</html>
